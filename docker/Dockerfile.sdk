@@ -1,0 +1,31 @@
+# SDK Flutter pinado. O tarball vem do armazenamento oficial e o SHA-256 é conferido antes de extrair.
+FROM python:3.12.16-slim-trixie
+
+ARG FLUTTER_VERSION=3.50.4
+ARG FLUTTER_SHA256=42e2c5ae1fb14b1653570b17d5f7b30d11cc3fb412d03e695ef8150bb8abf468
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl git xz-utils unzip \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL -o /tmp/flutter.tar.xz \
+      "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" \
+ && echo "${FLUTTER_SHA256}  /tmp/flutter.tar.xz" | sha256sum -c - \
+ && tar -xJf /tmp/flutter.tar.xz -C /opt \
+ && rm /tmp/flutter.tar.xz
+
+ENV FLUTTER_ROOT=/opt/flutter \
+    PATH=/opt/flutter/bin:/opt/flutter/bin/cache/dart-sdk/bin:$PATH \
+    PUB_CACHE=/work/pub-cache \
+    FLUTTER_SUPPRESS_ANALYTICS=true \
+    DART_SUPPRESS_ANALYTICS=true \
+    CI=true
+
+# Usuário do host (--user) não é dono de /opt/flutter: liberamos escrita para o cache do SDK.
+RUN git config --system --add safe.directory '*' \
+ && flutter --version \
+ && flutter precache --web \
+ && chmod -R a+rwX /opt/flutter \
+ && mkdir -p /work/home /work/pub-cache \
+ && chmod -R 777 /work
+WORKDIR /app

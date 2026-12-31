@@ -1,0 +1,6 @@
+arb-dir: lib/l10n
+template-arb-file: app_pt.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+# Falta de tradução quebra o build: os testes em test/unit/l10n_test.dart comparam as chaves dos três arquivos.

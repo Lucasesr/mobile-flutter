@@ -1,0 +1,15 @@
+# Serve o build estático em 127.0.0.1:4741 (demo Flutter). O app consome o backend em 4720 só se API_MODE=http no build.
+name: portfolio-mobile
+
+services:
+  web:
+    image: python:3.12.16-slim-trixie
+    container_name: portfolio-mobile-web
+    command: ["python", "-m", "http.server", "8000", "--bind", "0.0.0.0", "--directory", "/srv"]
+    ports:
+      - "127.0.0.1:4741:8000"
+    volumes:
+      - ./dist-web:/srv/demos/mobile-flutter:ro
+    read_only: true
+    tmpfs:
+      - /tmp

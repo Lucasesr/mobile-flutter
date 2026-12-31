@@ -1,0 +1,140 @@
+{
+  "@@locale": "en",
+  "appTitle": "Approvals",
+  "demoBanner": "Demo · fictional data",
+  "backToPortfolio": "← Portfolio",
+  "loginTitle": "Sign in as manager",
+  "loginSubtitle": "Approve or reject orders, even offline.",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "loginButton": "Sign in",
+  "loginInvalid": "Wrong email or password.",
+  "loginManagerOnly": "This screen is for managers only.",
+  "loginDemoHint": "Demo: manager@example.com · password demo-password",
+  "tabPending": "Pending",
+  "tabRecent": "Decided",
+  "pendingEmpty": "No orders waiting for approval.",
+  "recentEmpty": "No orders decided yet.",
+  "connectionLabel": "Connection",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineHint": "No connection: decisions are kept on this device.",
+  "queueSummary": "{count, plural, =0{Nothing waiting to send} =1{1 decision saved on this device} other{{count} decisions saved on this device}}",
+  "@queueSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueConflictCount": "{count, plural, =1{1 conflict} other{{count} conflicts}}",
+  "@queueConflictCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedOnDevice": "Saved on this device",
+  "confirmedByServer": "Confirmed by server",
+  "conflictBadge": "Conflict",
+  "queueTitle": "Decision queue",
+  "queueEmpty": "No decisions in the queue.",
+  "queueSentTitle": "Confirmed this session",
+  "queueAttempts": "{count, plural, =1{1 attempt} other{{count} attempts}}",
+  "@queueAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueWaiting": "Waiting for connection",
+  "queueSending": "Sending",
+  "queueRetryNow": "Try now",
+  "queuePaused": "Queue paused: sign in again to send.",
+  "conflictInvalidTransition": "Another manager has already decided this order.",
+  "conflictInsufficientStock": "Not enough stock to approve.",
+  "conflictOther": "The server rejected this decision.",
+  "conflictReload": "View updated order",
+  "conflictDismiss": "Dismiss",
+  "approve": "Approve",
+  "reject": "Reject",
+  "approveTitle": "Approve order",
+  "rejectTitle": "Reject order",
+  "noteOptional": "Note (optional)",
+  "noteRequired": "Reason (required)",
+  "noteRequiredError": "Enter a reason with at least 3 characters.",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "decisionSavedNotice": "Saved on this device. It will be sent when there is a connection.",
+  "decisionQueuedBadge": "Decision saved: {decision}",
+  "@decisionQueuedBadge": {
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionApprovedLabel": "approve",
+  "decisionRejectedLabel": "reject",
+  "statusPendingApproval": "Awaiting approval",
+  "statusApproved": "Approved",
+  "statusProcessing": "Processing",
+  "statusShipped": "Shipped",
+  "statusRejected": "Rejected",
+  "eventCreated": "Order created",
+  "eventApproved": "Approved",
+  "eventRejected": "Rejected",
+  "eventProcessing": "Processing",
+  "eventShipped": "Shipped",
+  "actorSystem": "Automatic",
+  "customerLabel": "Customer",
+  "createdLabel": "Created",
+  "itemsTitle": "Items",
+  "totalLabel": "Total",
+  "historyTitle": "History",
+  "quantityShort": "{count} pcs",
+  "@quantityShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionExpired": "Session expired. Sign in again to continue.",
+  "logout": "Sign out",
+  "languageLabel": "Language",
+  "demoControlsTitle": "Demo: another manager",
+  "demoOtherApproves": "Another manager approves",
+  "demoOtherRejects": "Another manager rejects",
+  "demoOtherHint": "Decides the order on the fictional server, without telling this device.",
+  "orderNotFound": "Order not found.",
+  "loadError": "Could not load orders.",
+  "retry": "Try again",
+  "orderTitle": "Order {number}",
+  "@orderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "syncedNow": "Updated just now",
+  "loginRateLimited": "Too many attempts. Wait a moment and try again.",
+  "conflictActionIdConflict": "This action ID was already used for another decision. Dismiss it and redo the action.",
+  "conflictForbidden": "Your user cannot decide this order.",
+  "conflictNotFound": "This order no longer exists on the server.",
+  "conflictValidation": "The server rejected this decision's data.",
+  "truncatedNotice": "Showing the {count} most recent of {total}.",
+  "@truncatedNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}

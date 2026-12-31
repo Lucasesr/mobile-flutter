@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt" data-demo="mobile-flutter">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="$FLUTTER_BASE_HREF">
+  <!-- Inline, antes do CSS: evita flash de cor e resolve ?palette= e ?lang= (cópia de packages/tokens/bootstrap.js). -->
+  <script>
+// Incluir inline no <head>, antes do CSS, para evitar flash de cor.
+// Prioridade: ?palette= / ?lang= -> localStorage -> padrão. Valores desconhecidos são ignorados.
+(function () {
+  var P = ['navy-gold', 'ice-gold'];
+  var q = new URLSearchParams(location.search);
+  function pick(name, allowed) {
+    var v = q.get(name), k = 'portfolio:' + name;
+    try {
+      if (allowed.indexOf(v) >= 0) localStorage.setItem(k, v);
+      else v = localStorage.getItem(k);
+    } catch (e) {}
+    return allowed.indexOf(v) >= 0 ? v : allowed[0];
+  }
+  document.documentElement.dataset.palette = pick('palette', P);
+  // Dentro de um iframe (vitrine do portfólio) não há barra de links nem recuo do app.
+  if (window.top !== window.self) document.documentElement.classList.add('framed');
+  // No site o idioma vem da URL; só as demos usam este valor.
+  if (document.documentElement.hasAttribute('data-demo')) document.documentElement.lang = { pt: 'pt-BR', en: 'en', es: 'es' }[pick('lang', ['pt', 'en', 'es'])];
+})();
+  </script>
+  <title>Aprovações · Demonstração Flutter</title>
+  <meta name="description" content="Demonstração de aprovação de pedidos offline. Dados fictícios.">
+  <link rel="icon" href="favicon.png">
+  <style>
+    html, body { margin: 0; height: 100%; color-scheme: light dark; }
+    body { background: Canvas; color: CanvasText; font-family: Montserrat, system-ui, sans-serif; overflow: hidden; }
+    #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    #boot .spin { width: 28px; height: 28px; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; opacity: .6; animation: spin 0.9s linear infinite; }
+    #boot p { margin: 0; font-size: 13px; opacity: .7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #boot .spin { animation-duration: 3s; } }
+    #boot[hidden] { display: none; }
+    /* Faixa de links acima do app: fora do conteúdo, sem cobrir a interface. Cores = palettes.json. */
+    .strip { position: fixed; top: 0; left: 0; right: 0; height: 44px; /* igual a webLinkStripInset() em lib/src/app/url_params_web.dart */ z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px; background: var(--bg); border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+    .strip a { display: none; align-items: center; min-height: 44px; padding: 0 6px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .strip a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .strip a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 4px; }
+    .strip a.contact { color: var(--accent-text); }
+    html[lang^="pt"] .strip a[data-lang="pt"], html[lang^="en"] .strip a[data-lang="en"], html[lang^="es"] .strip a[data-lang="es"] { display: inline-flex; }
+    .strip[hidden] { display: none; }
+    html[data-palette="navy-gold"] { --bg: #0A1428; --border: #39404D; --text: #F5EFE0; --accent: #D4AF37; --accent-text: #D4AF37; }
+    html[data-palette="ice-gold"] { --bg: #F4F6FA; --border: #C5C9D0; --text: #0A1428; --accent: #80610F; --accent-text: #80610F; }
+  </style>
+</head>
+<body>
+  <div id="boot" role="status" aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+    <p>
+      <span lang="pt">Carregando…</span>
+      <span lang="en">Loading…</span>
+      <span lang="es">Cargando…</span>
+    </p>
+  </div>
+  <nav id="strip" class="strip" aria-label="Portfólio">
+    <a data-lang="pt" href="/">← Portfólio</a><a data-lang="en" href="/en/">← Portfolio</a><a data-lang="es" href="/en/">← Portafolio</a>
+    <span>
+      <a class="contact" data-lang="pt" href="/#contact">Quero algo parecido</a><a class="contact" data-lang="en" href="/en/#contact">I want something like this</a><a class="contact" data-lang="es" href="/en/#contact">Quiero algo parecido</a>
+    </span>
+  </nav>
+  <script>
+    // Dentro de um iframe (vitrine do portfólio) a faixa some.
+    if (window.top !== window.self) document.getElementById('strip').hidden = true;
+    // Remove o carregamento quando o primeiro frame do Flutter sai.
+    window.addEventListener('flutter-first-frame', function () {
+      var b = document.getElementById('boot');
+      if (b) b.hidden = true;
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

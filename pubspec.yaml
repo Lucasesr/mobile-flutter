@@ -1,0 +1,44 @@
+name: mobile_flutter_demo
+description: "Demonstração de aprovação de pedidos offline (portfólio). Dados fictícios."
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  go_router: any
+  http: any
+  uuid: any
+  web: any
+  shared_preferences: any
+  flutter_secure_storage: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/fixtures/orders.json
+    - assets/palettes.json
+    - assets/fonts/LICENSE-Montserrat.txt
+  fonts:
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/Montserrat-Regular.otf
+        - asset: assets/fonts/Montserrat-Medium.otf
+          weight: 500
+        - asset: assets/fonts/Montserrat-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/Montserrat-Bold.otf
+          weight: 700

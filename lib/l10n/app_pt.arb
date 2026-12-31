@@ -1,0 +1,140 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Aprovações",
+  "demoBanner": "Demonstração · dados fictícios",
+  "backToPortfolio": "← Portfólio",
+  "loginTitle": "Entrar como gestor",
+  "loginSubtitle": "Aprove ou recuse pedidos, mesmo sem conexão.",
+  "emailLabel": "E-mail",
+  "passwordLabel": "Senha",
+  "loginButton": "Entrar",
+  "loginInvalid": "E-mail ou senha incorretos.",
+  "loginManagerOnly": "Esta tela é só para gestores.",
+  "loginDemoHint": "Demo: manager@example.com · senha demo-password",
+  "tabPending": "Pendentes",
+  "tabRecent": "Decididos",
+  "pendingEmpty": "Nenhum pedido aguardando aprovação.",
+  "recentEmpty": "Nenhum pedido decidido ainda.",
+  "connectionLabel": "Conexão",
+  "online": "Online",
+  "offline": "Offline",
+  "offlineHint": "Sem conexão: as decisões ficam salvas neste aparelho.",
+  "queueSummary": "{count, plural, =0{Nada pendente de envio} =1{1 decisão salva neste aparelho} other{{count} decisões salvas neste aparelho}}",
+  "@queueSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueConflictCount": "{count, plural, =1{1 conflito} other{{count} conflitos}}",
+  "@queueConflictCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedOnDevice": "Salvo neste aparelho",
+  "confirmedByServer": "Confirmado pelo servidor",
+  "conflictBadge": "Conflito",
+  "queueTitle": "Fila de decisões",
+  "queueEmpty": "Nenhuma decisão na fila.",
+  "queueSentTitle": "Confirmadas nesta sessão",
+  "queueAttempts": "{count, plural, =1{1 tentativa} other{{count} tentativas}}",
+  "@queueAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueWaiting": "Aguardando conexão",
+  "queueSending": "Enviando",
+  "queueRetryNow": "Tentar agora",
+  "queuePaused": "Fila pausada: entre de novo para enviar.",
+  "conflictInvalidTransition": "Outro gestor já decidiu este pedido.",
+  "conflictInsufficientStock": "Estoque insuficiente para aprovar.",
+  "conflictOther": "O servidor recusou esta decisão.",
+  "conflictReload": "Ver pedido atualizado",
+  "conflictDismiss": "Descartar",
+  "approve": "Aprovar",
+  "reject": "Recusar",
+  "approveTitle": "Aprovar pedido",
+  "rejectTitle": "Recusar pedido",
+  "noteOptional": "Observação (opcional)",
+  "noteRequired": "Motivo (obrigatório)",
+  "noteRequiredError": "Informe um motivo com pelo menos 3 caracteres.",
+  "confirm": "Confirmar",
+  "cancel": "Cancelar",
+  "decisionSavedNotice": "Salvo neste aparelho. Será enviado quando houver conexão.",
+  "decisionQueuedBadge": "Decisão salva: {decision}",
+  "@decisionQueuedBadge": {
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionApprovedLabel": "aprovar",
+  "decisionRejectedLabel": "recusar",
+  "statusPendingApproval": "Aguardando aprovação",
+  "statusApproved": "Aprovado",
+  "statusProcessing": "Em processamento",
+  "statusShipped": "Enviado",
+  "statusRejected": "Recusado",
+  "eventCreated": "Pedido criado",
+  "eventApproved": "Aprovado",
+  "eventRejected": "Recusado",
+  "eventProcessing": "Em processamento",
+  "eventShipped": "Enviado",
+  "actorSystem": "Automático",
+  "customerLabel": "Cliente",
+  "createdLabel": "Criado em",
+  "itemsTitle": "Itens",
+  "totalLabel": "Total",
+  "historyTitle": "Histórico",
+  "quantityShort": "{count} un.",
+  "@quantityShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionExpired": "Sessão expirada. Entre de novo para continuar.",
+  "logout": "Sair",
+  "languageLabel": "Idioma",
+  "demoControlsTitle": "Demonstração: outro gestor",
+  "demoOtherApproves": "Outro gestor aprova",
+  "demoOtherRejects": "Outro gestor recusa",
+  "demoOtherHint": "Decide o pedido no servidor fictício, sem avisar o aparelho.",
+  "orderNotFound": "Pedido não encontrado.",
+  "loadError": "Não foi possível carregar os pedidos.",
+  "retry": "Tentar de novo",
+  "orderTitle": "Pedido {number}",
+  "@orderTitle": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "syncedNow": "Atualizado agora",
+  "loginRateLimited": "Muitas tentativas. Aguarde um pouco e tente de novo.",
+  "conflictActionIdConflict": "Este envio já foi usado em outra decisão. Descarte e refaça a ação.",
+  "conflictForbidden": "Seu usuário não pode decidir este pedido.",
+  "conflictNotFound": "Este pedido não existe mais no servidor.",
+  "conflictValidation": "O servidor recusou os dados desta decisão.",
+  "truncatedNotice": "Mostrando os {count} mais recentes de {total}.",
+  "@truncatedNotice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}
